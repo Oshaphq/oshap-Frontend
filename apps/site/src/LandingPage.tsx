@@ -192,7 +192,7 @@ function Pricing() {
                 role="radio"
                 aria-checked={selected}
                 onClick={() => setAnnual(option.value)}
-                className={`h-9 rounded-full border px-l text-label-large transition-colors ${
+                className={`h-9 rounded-full border px-l text-title-medium font-bold transition-colors ${
                   selected
                     ? "bg-primary text-on-primary border-transparent"
                     : "bg-surface-container-high text-on-surface-variant border-outline-variant/30 hover:bg-surface-container-highest"

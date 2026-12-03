@@ -293,9 +293,10 @@ The draft went through design review. Fixed above:
 - The 10,000-order answer named Standard as the outcome. That outcome is still undecided.
 
 Found, but outside this page: the selected `Chip` shipped `bg-primary` as a 14px white
-label on `#F56500` (3.11:1). Resolved: `primary` is now `#C55000` (4.64:1), so the
-selected [`Chip`](../packages/shared/src/ui/Chip.tsx), and the pricing toggle built on it,
-pass without a change to the component.
+label on `#F56500` (3.11:1). Resolved: the [`Chip`](../packages/shared/src/ui/Chip.tsx)
+label, and the pricing toggle built like it, are now 16px bold, which APCA accepts on the
+seed (Lc −62.5). It still does not meet WCAG 2 AA — see
+[Primary is the seed](color-usage.md#primary-is-the-seed-with-16px-bold-labels).
 
 ## Build order
 

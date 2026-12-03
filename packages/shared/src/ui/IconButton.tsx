@@ -11,8 +11,10 @@ import type { ButtonHTMLAttributes } from "react";
  * `primary-label` for a deliberate accent — never `outline`, which is a border
  * tone and measures 4.29:1 on a card.
  *
- * `filled` puts a white glyph on `primary` (#C55000) at 4.64:1. An icon is a
- * UI component, held to WCAG's 3:1 non-text bar, so it clears with margin.
+ * `filled` puts a white glyph on the seed `primary`: an icon is a UI
+ * component, held to WCAG's 3:1 non-text bar, and #f56500 clears it at
+ * 3.11:1. A *labelled* button in the same position needs a 16px bold label —
+ * see {@link Button}.
  *
  * `surface` is the fifth, and it is the one the product actually uses. The
  * four M3 variants describe a control this app does not have: two dozen

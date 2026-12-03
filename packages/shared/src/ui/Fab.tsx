@@ -16,8 +16,10 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
  * its own service-bell SVG — MingCute has no bell that reads as "call someone"
  * rather than "notification".
  *
- * The label is 14px white on `primary`, 4.64:1, which passes AA at that size.
- * Keep it short enough to stay on one line.
+ * The label is 16px bold white on the seed — the same APCA rule as a filled
+ * button's label (Lc -62.5 needs 700 at 16px). Keep it short enough to stay
+ * on one line. Hover darkens rather than fading: opacity lets the page show
+ * through and makes the fill lighter, which lowers the contrast.
  */
 export interface FabProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> {
@@ -38,14 +40,14 @@ export default function Fab({
   return (
     <button
       type={type}
-      className={`inline-flex shrink-0 items-center justify-center gap-xs rounded-full bg-primary text-on-primary text-xl shadow-lg font-display transition duration-100 ease-out hover:opacity-90 active:scale-[0.97] active:brightness-95 disabled:opacity-50 disabled:cursor-wait disabled:active:scale-100 ${
+      className={`inline-flex shrink-0 items-center justify-center gap-xs rounded-full bg-primary text-on-primary text-xl shadow-lg font-display transition duration-100 ease-out hover:brightness-95 active:scale-[0.97] active:brightness-95 disabled:opacity-50 disabled:cursor-wait disabled:active:scale-100 ${
         label ? "h-12 px-l" : "w-12 h-12"
       } ${className}`}
       {...rest}
     >
       {icon}
       {label && (
-        <span className="text-label-large font-semibold whitespace-nowrap">
+        <span className="text-title-medium font-bold whitespace-nowrap">
           {label}
         </span>
       )}

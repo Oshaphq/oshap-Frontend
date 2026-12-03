@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import Button from "./Button";
 
 /**
- * The one primary action per view. Fills with `primary` (#C55000), where a
- * white label measures 4.64:1. `Button` sets the label to 16px semibold on
- * `filled` at every height.
+ * The one primary action per view. Fills with the seed `primary` (#F56500).
+ * White on it is only legible at 16px bold, which is why `Button` sets
+ * `text-title-medium font-bold` on `filled` at every height.
  *
  * Kept as a named wrapper over {@link Button} so the ~100 existing call sites
  * do not all move in the DS v2 migration. New code should reach for `Button`

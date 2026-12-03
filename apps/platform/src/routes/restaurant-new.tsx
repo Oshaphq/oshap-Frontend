@@ -152,7 +152,7 @@ export default function RestaurantNewPage() {
           {([1, 2] as const).map((s) => (
             <div key={s} className="flex items-center gap-s">
               <div
-                className={`w-7 h-7 rounded-full flex items-center justify-center text-label-small font-bold transition-colors ${
+                className={`w-7 h-7 rounded-full flex items-center justify-center text-title-medium font-bold transition-colors ${
                   step >= s
                     ? "bg-primary text-on-primary"
                     : "bg-surface-container-high text-on-surface-variant"

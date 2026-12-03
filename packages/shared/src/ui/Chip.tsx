@@ -22,8 +22,10 @@ import type { ReactNode } from "react";
  * scrolls horizontally, so height was never what made these easy to hit —
  * width and spacing were.
  *
- * The label stays 14px. Selected, it is white on `primary` at 4.64:1, which
- * passes AA at that size.
+ * The label is 16px bold (`text-title-medium font-bold`) in every state.
+ * Selected, it is white on the seed, which APCA accepts only at 16px bold
+ * (Lc -62.5). The unselected chip takes the same size and weight, so a chip
+ * does not change width when it is picked.
  */
 export interface ChipProps {
   children: ReactNode;
@@ -55,7 +57,7 @@ export default function Chip({
       aria-pressed={selected}
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex h-9 shrink-0 items-center gap-xs rounded-full border px-l text-label-large whitespace-nowrap transition-colors active:scale-[0.97] disabled:cursor-not-allowed disabled:active:scale-100 ${skin} ${className}`}
+      className={`inline-flex h-9 shrink-0 items-center gap-xs rounded-full border px-l text-title-medium font-bold whitespace-nowrap transition-colors active:scale-[0.97] disabled:cursor-not-allowed disabled:active:scale-100 ${skin} ${className}`}
     >
       {icon && <i className={icon} aria-hidden="true" />}
       {children}

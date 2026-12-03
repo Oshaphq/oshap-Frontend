@@ -423,7 +423,7 @@ export default function PayPage() {
                     role="radio"
                     onClick={() => setSelectedAccountId(account.id)}
                     aria-checked={isSelected}
-                    className={`px-l py-md rounded-full text-label-medium font-semibold transition-colors ${
+                    className={`px-l py-md rounded-full text-title-medium font-bold transition-colors ${
                       isSelected
                         ? "bg-primary text-on-primary"
                         : "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest"

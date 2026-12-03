@@ -368,7 +368,7 @@ export default function AuthGate() {
                   // horizontal device, and a stack of them reads as a list of
                   // rules rather than a set of places.
                   className={({ isActive }) =>
-                    `flex items-center gap-s px-l py-md rounded-sm text-label-large font-semibold font-display transition-colors no-underline ${isActive
+                    `flex items-center gap-s px-l py-md rounded-sm text-title-medium font-bold font-display transition-colors no-underline ${isActive
                       ? "bg-primary text-on-primary"
                       : "text-on-surface-variant hover:bg-surface-container"
                     }`

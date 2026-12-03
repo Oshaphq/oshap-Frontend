@@ -30,9 +30,9 @@ const t = themeFromSourceColor(argbFromHex("#F56500"));
 t.palettes.neutral.tone(98);
 ```
 
-Then override the single role the solver would get differently — primary is tone 49
-(`#C55000`), see [Primary is tone 49](#primary-is-tone-49-not-the-seed). Ship flat custom
-properties either way. The same generator runs on tenant save with the
+Then override the single role the solver would get differently — primary stays the
+seed, see [Primary is the seed](#primary-is-the-seed-with-16px-bold-labels). Ship flat
+custom properties either way. The same generator runs on tenant save with the
 seed swapped, so there is no second implementation.
 
 **Step numbers mean HCT tone — for the accent palettes only.** They are not the v2
@@ -42,33 +42,42 @@ number there would be a lie.
 
 ---
 
-## Primary is tone 49, not the seed
+## Primary is the seed, with 16px bold labels
 
-`primary` is `#C55000` in **both** modes with a white label. That is tone 49 at the seed's
-hue: the lightest tone where white clears 4.5:1 (**4.64:1**). It is one role, not a second
-derived variant, so there is still nothing to keep in sync.
+`primary` is the seed `#F56500` in **both** modes with a white label. There is no second
+derived variant to keep in sync.
 
-The seed `#F56500` cannot be the fill. White on it is **3.11:1**, and WCAG lowers the bar
-to 3:1 only for large text: 18.66px at weight 700, or 24px. The labels on `primary` are
-16px semibold buttons and 14px chips and FAB labels, so none of them qualifies, and no
-weight change makes them pass. P50 `#CD4E00` misses by rounding (4.48:1). M3's P40
-`#A63B00` passes at 6.47:1, but it reads as a browner orange than the sign above the door.
+White on the seed is **3.11:1** by WCAG 2 and **Lc −62.5** by APCA. We judge it by APCA,
+because APCA counts font weight and WCAG 2 does not. APCA's lookup table at Lc 62.5
+accepts a label at **15.5px bold (700)** or 17.5px semibold (600). So every label on
+`primary` is **16px bold**: `text-title-medium font-bold`. Semibold is not enough.
 
-The seed is still the brand. It stays tone 60 in the palette, `surface-tint` and the brand
-assets. It just never sits under text.
+**This does not meet WCAG 2.2 AA.** WCAG 2 lowers its bar to 3:1 only for large text
+(18.66px bold or 24px), so a 16px bold label still needs 4.5:1. APCA is not a standard
+yet. Where a client or a law requires WCAG 2 — the EU's European Accessibility Act points
+to WCAG 2.1 AA, for one — switch `--ds-primary` to P49 `#C55000`: white on it is 4.64:1
+and Lc −76.8, so it passes both. P50 `#CD4E00` misses 4.5:1 by rounding (4.48:1).
 
-Two rules follow:
+Three rules follow:
 
-1. **Filled-button labels are 16px semibold.** `Button.tsx` pins this at every height and
-   `buttons.test.tsx` asserts it. It marks the primary action. It is not there for contrast.
+1. **White text on `primary` is 16px bold or larger.** `Button.tsx`, `Chip.tsx` and
+   `Fab.tsx` pin it, and `buttons.test.tsx` asserts it for the filled button. A call site
+   that puts `text-on-primary` on `bg-primary` sets `text-title-medium font-bold` on the
+   label, in both states, so a selected item does not change width.
 2. **`primary` never carries a paragraph.** Body-size brand text on a light surface uses
    `primary-label` (P40), which clears **6.16:1**.
+3. **Hover darkens, it does not fade.** `hover:brightness-95`, never `hover:opacity-*`:
+   opacity lets the page through, lightens the fill and lowers the contrast further.
 
-A focus ring is a UI component, held to 3:1. `primary` is 4.64:1 on the light page and
-4.13:1 on the dark one.
+A focus ring is a UI component, held to 3:1. The seed is 3.11:1 on the light page and
+6.16:1 on the dark one.
 
-A tenant's own brand colour follows the same 4.5:1 rule. `brandPalette.ts` moves the
-seed's lightness until the label on it clears 4.5:1.
+One known gap: the customer `NotificationBell` count badge is a 10px number on `primary`.
+No weight makes 10px pass at Lc 62.5.
+
+A tenant's own brand colour is held to WCAG 2 AA, 4.5:1. A restaurant may be bound by
+WCAG 2 even where Oshap's own brand is not. `brandPalette.ts` moves the seed's lightness
+until the label on it clears 4.5:1.
 
 ---
 
@@ -76,7 +85,7 @@ seed's lightness until the label on it clears 4.5:1.
 
 | Role | Light | Dark |
 |---|---|---|
-| `primary` / `on-primary` | `#C55000` / `#FFFFFF` — 4.64:1 | same |
+| `primary` / `on-primary` | `#F56500` / `#FFFFFF` — 3.11:1, Lc −62.5, 16px bold labels only | same |
 | `primary-container` | P90 `#FFDBCC` / P10 — 12.97:1 | P30 `#832700` / P90 — 7.21:1 |
 | `primary-label` | P40 `#A63B00` — 6.16:1 | P80 `#FFB593` |
 | `error-container` | E90 `#FFDAD5` / E10 — 12.96:1 | E30 `#960004` / E90 — 7.07:1 |
@@ -410,10 +419,11 @@ somebody puts a word next to it at the same colour it becomes one.
 
 | Bar | Applies to | Oshap |
 |---|---|---|
-| **4.5:1** | Text, including control labels | Every text/on-color pair here clears it, `primary` under white included (4.64:1) |
+| **4.5:1** | Text, including control labels | Every text/on-color pair here clears it **except** white on `primary` (3.11:1), which is judged by APCA — see [Primary is the seed](#primary-is-the-seed-with-16px-bold-labels) |
 | **3:1** | Large text (≥18.66px bold / 24px regular), icons, UI boundaries | Icons, focus rings and outlines |
 
-Semibold (600) is not bold under WCAG. A 16px semibold label is held to 4.5:1, not 3:1.
+Semibold (600) is not bold under WCAG. A 16px label, semibold or bold, is held to 4.5:1,
+not 3:1.
 
 ---
 
@@ -436,7 +446,7 @@ A glyph takes the on-color of what it sits on, exactly like text. Icons inherit
 a glyph its own hex.
 
 A glyph is a UI component, so its bar is 3:1 rather than 4.5:1. A white icon on `primary`
-is 4.64:1. **3:1 is still a bar.** A
+is 3.11:1, which clears it with little to spare. **3:1 is still a bar.** A
 neutral glyph takes `on-surface-variant` (6.93:1), never `outline-variant`, which lands at
 1.40:1 and disappears.
 

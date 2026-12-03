@@ -3,14 +3,17 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 /**
  * The DS v3 button — five variants in one emphasis ladder.
  *
- * The filled variant fills with `primary` (#C55000, tone 49) and a white
- * label, which measures 4.64:1 and passes AA at any size. The seed #F56500 is
- * not used here: white on it is 3.11:1, and a 16px semibold label is not
- * "large text" under WCAG, so no label size makes the seed pass.
+ * The filled variant fills with the seed #F56500 and a white label. White on
+ * it is Lc -62.5 by APCA (3.11:1 by WCAG 2), which APCA accepts for a label
+ * only at 16px bold (700) or larger. So ONE rule is load-bearing, and it is
+ * enforced here rather than left to call sites: a filled button's label is
+ * always `text-title-medium font-bold`, whatever height it is rendered at.
+ * Semibold is not enough — at Lc 62.5, APCA needs 17.5px at 600.
  *
- * A filled button's label is still 16px semibold at every height, enforced
- * here rather than left to call sites. That is hierarchy, not contrast: it
- * marks the one primary action in a view. Every other variant uses 14px.
+ * This meets APCA, not WCAG 2.2 AA. See `docs/color-usage.md`.
+ *
+ * Every other variant puts its label on a surface or a container tone, where
+ * 14px clears comfortably.
  *
  * Radius stays 8px. M3 draws buttons as pills; a pill next to a rectangular
  * price field reads as a different generation of UI, and the apps are full of
@@ -93,16 +96,16 @@ const VARIANT: Record<ButtonVariant, string> = {
 };
 
 /**
- * `filled` takes 16px semibold at every height to mark the primary action.
- * `filled` (#C55000) and `destructive` (E40) both clear 4.5:1 under white, so
- * neither size is there for contrast.
+ * White on the seed is only legible at 16px bold, so `filled` takes
+ * `text-title-medium font-bold` at every height. `destructive` fills with E40,
+ * which clears 4.5:1 under white and needs no such pin.
  *
  * Every other variant is label-large. This used to vary by size, purely to
  * give `sm` a 13px label — the one off-scale font size in the system. With
  * `sm` gone it is a constant.
  */
 const LABEL: Record<ButtonVariant, string> = {
-  filled: "text-[16px] tracking-[0.1px]",
+  filled: "text-title-medium font-bold",
   neutral: "text-label-large",
   tonal: "text-label-large",
   outlined: "text-label-large",
@@ -148,7 +151,7 @@ export function buttonClassName({
       ? "text-error hover:bg-error/8 active:bg-error/12"
       : "";
 
-  return `inline-flex items-center justify-center rounded-sm font-display font-semibold whitespace-nowrap transition duration-100 ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:border-transparent disabled:bg-on-surface-disabled disabled:text-on-surface-label-disabled disabled:shadow-none disabled:brightness-100 disabled:active:scale-100 ${SIZE[size]} ${padding} ${LABEL[variant]} ${(muted && MUTED[variant]) || VARIANT[variant]} ${intent} ${fullWidth ? "w-full" : ""} ${className}`;
+  return `inline-flex items-center justify-center rounded-sm font-display whitespace-nowrap transition duration-100 ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:border-transparent disabled:bg-on-surface-disabled disabled:text-on-surface-label-disabled disabled:shadow-none disabled:brightness-100 disabled:active:scale-100 ${SIZE[size]} ${padding} ${LABEL[variant]} ${(muted && MUTED[variant]) || VARIANT[variant]} ${intent} ${fullWidth ? "w-full" : ""} ${className}`;
 }
 
 export default function Button({

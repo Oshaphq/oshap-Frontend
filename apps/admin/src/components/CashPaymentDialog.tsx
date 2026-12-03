@@ -146,7 +146,7 @@ export default function CashPaymentDialog({
                   role="radio"
                   onClick={() => setMethod(m.value)}
                   aria-checked={method === m.value}
-                  className={`flex-1 flex items-center justify-center gap-xs px-md py-md rounded-sm text-body-medium font-semibold transition-colors ${
+                  className={`flex-1 flex items-center justify-center gap-xs px-md py-md rounded-sm text-title-medium font-bold transition-colors ${
                     method === m.value
                       ? "bg-primary text-on-primary"
                       : "bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest"
