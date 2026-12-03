@@ -223,8 +223,8 @@ A `Card` band (`bg-surface-container-low`), centred:
 > We'll show you the whole thing on a call, then set up your menu and tables with you.
 > [ Book a demo ]
 
-Not an orange band. The seed colour may not carry a paragraph (white on `#F56500` is
-3.11:1), and one full-bleed orange block would outshout the rest of the page.
+Not an orange band. The brand orange may not carry a paragraph (white on the seed
+`#F56500` is 3.11:1), and one full-bleed orange block would outshout the rest of the page.
 
 ### Footer
 
@@ -292,10 +292,10 @@ The draft went through design review. Fixed above:
 - *Everything included* listed "several locations", which Lite and Standard don't get.
 - The 10,000-order answer named Standard as the outcome. That outcome is still undecided.
 
-Found, but outside this page: **the selected `Chip` still ships `bg-primary`**, a 14px
-white label on `#F56500` (3.11:1). The DS already fixes this with a darker orange for the
-selected state, but [`Chip.tsx`](../packages/shared/src/ui/Chip.tsx) hasn't adopted it yet.
-The pricing toggle is built on `Chip`, so that change has to land first.
+Found, but outside this page: the selected `Chip` shipped `bg-primary` as a 14px white
+label on `#F56500` (3.11:1). Resolved: `primary` is now `#C55000` (4.64:1), so the
+selected [`Chip`](../packages/shared/src/ui/Chip.tsx), and the pricing toggle built on it,
+pass without a change to the component.
 
 ## Build order
 

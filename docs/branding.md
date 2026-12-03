@@ -51,8 +51,8 @@ neutral, because a tinted background is where readability quietly dies.
   --color-on-primary: var(--ds-on-primary);
   --color-primary-container: var(--ds-primary-container);
 }
-:root                { --ds-primary: #f56500; … }   /* light */
-[data-theme="dark"]  { --ds-primary: #f56500; … }   /* dark  */
+:root                { --ds-primary: #c55000; … }   /* light */
+[data-theme="dark"]  { --ds-primary: #c55000; … }   /* dark  */
 ```
 
 So `bg-primary` resolves through `--color-primary` to `--ds-primary`. **Overriding the

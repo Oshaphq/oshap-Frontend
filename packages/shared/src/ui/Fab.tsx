@@ -16,9 +16,8 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
  * its own service-bell SVG — MingCute has no bell that reads as "call someone"
  * rather than "notification".
  *
- * The label is 14px on the seed. That is the same 3.11:1 exception a filled
- * button's label sits under, and it holds for the same reason: this is a
- * control label, not body copy. Keep it short enough to stay on one line.
+ * The label is 14px white on `primary`, 4.64:1, which passes AA at that size.
+ * Keep it short enough to stay on one line.
  */
 export interface FabProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className"> {
