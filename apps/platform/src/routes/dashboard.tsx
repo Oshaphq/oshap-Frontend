@@ -91,12 +91,12 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-l">
         <Link
           to="/restaurants/new"
-          className="bg-primary text-on-primary rounded-lg p-l flex items-center gap-l no-underline hover:opacity-90 transition-opacity"
+          className="bg-primary text-on-primary rounded-lg p-l flex items-center gap-l no-underline hover:brightness-95 transition"
         >
           <i className="mgc_add_circle_line text-2xl" />
           <div>
             <p className="font-bold font-display text-body-large">Onboard Restaurant</p>
-            <p className="text-body-small opacity-80">Create new account</p>
+            <p className="font-bold text-body-large">Create new account</p>
           </div>
         </Link>
         <Link

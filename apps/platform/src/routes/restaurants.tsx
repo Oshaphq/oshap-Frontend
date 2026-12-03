@@ -50,7 +50,7 @@ export default function RestaurantsPage() {
         </h1>
         <Link
           to="/restaurants/new"
-          className="inline-flex items-center justify-center gap-xs py-md px-xl rounded-sm bg-primary text-on-primary text-[16px] leading-6 tracking-[0.1px] font-semibold font-display no-underline transition duration-100 ease-out hover:opacity-90 active:scale-[0.97] active:brightness-95"
+          className="inline-flex items-center justify-center gap-xs py-md px-xl rounded-sm bg-primary text-on-primary text-title-medium font-bold font-display no-underline transition duration-100 ease-out hover:opacity-90 active:scale-[0.97] active:brightness-95"
         >
           <i className="mgc_add_line" />
           Onboard New

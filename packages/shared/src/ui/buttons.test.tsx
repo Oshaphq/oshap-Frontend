@@ -69,12 +69,14 @@ describe("a disabled button does not pretend to work", () => {
 });
 
 /**
- * `filled` uses `primary` (#C55000), where white measures 4.64:1, so its label
- * passes AA at any size. The label stays 16px semibold to mark the primary
- * action, and that is asserted at every height rather than trusted to call
- * sites.
+ * The rule that is easiest to undo by accident.
+ *
+ * `filled` uses the seed #F56500, where white is Lc -62.5 by APCA (3.11:1 by
+ * WCAG 2). APCA accepts that only for 16px bold (700) and up — semibold would
+ * need 17.5px. So the label is asserted at every height rather than trusted
+ * to call sites.
  */
-describe("a filled button keeps its 16px semibold label", () => {
+describe("a filled button keeps its label at 16px bold", () => {
   it.each(["md", "lg"] as const)("%s pins the label to 16px", (size) => {
     const html = renderToStaticMarkup(
       <Button variant="filled" size={size}>
@@ -82,18 +84,22 @@ describe("a filled button keeps its 16px semibold label", () => {
       </Button>,
     );
     expect(html).toContain("bg-primary");
-    expect(html).toContain("text-[16px]");
+    expect(html).toContain("text-title-medium");
+    expect(html).toContain("font-bold");
+    // A semibold class anywhere would win or tie against font-bold.
+    expect(html).not.toContain("font-semibold");
+    // 14px white-on-seed is the failure this rule exists to prevent.
     expect(html).not.toContain("text-label-large");
   });
 
-  it("lets the other variants use 14px", () => {
+  it("lets the other variants drop to 14px, since none sits on the seed", () => {
     const html = renderToStaticMarkup(
       <Button variant="outlined" size="md">
         Edit table
       </Button>,
     );
     expect(html).toContain("text-label-large");
-    expect(html).not.toContain("text-[16px]");
+    expect(html).not.toContain("text-title-medium");
   });
 
   it("keeps the secondary rung neutral, never brand-tinted", () => {

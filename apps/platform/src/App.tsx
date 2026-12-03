@@ -163,7 +163,7 @@ function PlatformLayout() {
                 to={link.to}
                 end={link.end}
                 className={({ isActive }) =>
-                  `px-l py-md rounded-sm text-label-large font-semibold font-display whitespace-nowrap transition-colors no-underline shrink-0 ${
+                  `px-l py-md rounded-sm text-title-medium font-bold font-display whitespace-nowrap transition-colors no-underline shrink-0 ${
                     isActive
                       ? "bg-primary text-on-primary"
                       : "text-on-surface-variant hover:bg-surface-container-high"
@@ -200,7 +200,7 @@ function PlatformLayout() {
                 end={link.end}
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
-                  `px-l py-md rounded-sm text-label-large font-semibold font-display transition-colors no-underline ${
+                  `px-l py-md rounded-sm text-title-medium font-bold font-display transition-colors no-underline ${
                     isActive
                       ? "bg-primary text-on-primary"
                       : "text-on-surface-variant hover:bg-surface-container-high"

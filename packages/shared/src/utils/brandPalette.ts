@@ -22,13 +22,14 @@
 // ---------------------------------------------------------------------------
 
 /**
- * WCAG AA for body text, the same bar as the container. Labels on the brand
- * fill are 14px chips and FAB labels as well as 16px semibold buttons, and
- * none of those is "large text" under WCAG (18.66px bold or 24px regular), so
- * the 3:1 large-text bar does not apply to them.
+ * WCAG AA for body text, the same bar as the container. A tenant's fill must
+ * pass WCAG 2 AA under its label, because a restaurant may be held to WCAG 2
+ * by law, and a 16px bold label is not "large text" there.
  *
- * Oshap's own default fill is #C55000 for the same reason: white on the seed
- * #F56500 is 3.11:1, and on #C55000 it is 4.64:1. See `docs/color-usage.md`.
+ * Oshap's own default fill is the seed #F56500, which does not meet this bar
+ * (3.11:1). It is judged by APCA instead (Lc -62.5 with 16px bold labels).
+ * That is a choice about Oshap's own brand, not a rule for tenants. See
+ * `docs/color-usage.md`.
  */
 const MIN_ON_PRIMARY = 4.5;
 

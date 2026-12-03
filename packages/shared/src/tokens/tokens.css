@@ -24,15 +24,19 @@
  * they carry no hue of their own, they sit under any brand palette without a
  * temperature clash.
  *
- * Primary is NOT the seed. White on #F56500 is 3.11:1, which fails WCAG AA
- * for any label under 18.66px bold — a 16px semibold label included. So the
- * fill is #C55000: tone 49 at the seed's hue, the lightest tone where white
- * clears 4.5:1 (4.64:1). It is one role, the same in both modes, and every
- * label on it passes at any size. The seed itself stays tone 60 in the
- * palette, `surface-tint` and the brand assets.
+ * Primary is the seed #F56500 in both modes, with white on top. White on it
+ * is 3.11:1 by WCAG 2 and Lc -62.5 by APCA. We judge it by APCA, which counts
+ * weight, and that sets ONE load-bearing rule: white text on `primary` is
+ * 16px bold (700) or larger — `text-title-medium font-bold`. APCA's lookup
+ * table at Lc 62.5 asks for 15.5px at 700; semibold would need 17.5px.
  *
- * Body-size brand text on a light surface still uses `primary-label` (P40),
- * which clears 6.16:1. See `docs/color-usage.md`.
+ * This does NOT meet WCAG 2.2 AA: 16px bold is not "large text" there, so it
+ * would need 4.5:1. Where a client or a law requires WCAG 2 (the EU's
+ * European Accessibility Act, for one), use P49 #C55000 instead: white on it
+ * is 4.64:1 and Lc -76.8. See `docs/color-usage.md`.
+ *
+ * Body-size brand text on a light surface uses `primary-label` (P40), which
+ * clears 6.16:1.
  *
  * Step numbers mean HCT tone for the ACCENT palettes only. The grey steps are
  * OKLCH lightness — grey-64 is L=64% — re-derivable from one line of maths
@@ -42,10 +46,8 @@
  *   import { argbFromHex, themeFromSourceColor } from "@material/material-color-utilities";
  *   const t = themeFromSourceColor(argbFromHex("#F56500"));
  *   t.palettes.neutral.tone(98);
- * Then override the one role the solver would get differently: primary is
- * tone 49 (#C55000), between P40 and P50, because P50 (#CD4E00) misses 4.5:1
- * under white by a rounding error (4.48:1). Ship flat custom properties
- * either way.
+ * Then override the one role the solver would get differently: primary stays
+ * the seed. Ship flat custom properties either way.
  *
  * Dark mode: every semantic role is `@theme inline` over a `--ds-*` variable
  * that swaps on [data-theme="dark"]. `bg-surface`, `text-on-surface` etc. just
@@ -185,8 +187,8 @@
 
   /* ---------- Semantic roles (light/dark via --ds-* indirection) ---------- */
 
-  /* Primary is tone 49 (#C55000) in both modes, so white on it clears 4.5:1.
-   * The header says why it is not the seed. */
+  /* Primary is the seed in both modes. White text on it is 16px bold or
+   * larger — the header says why. */
   --color-primary: var(--ds-primary);
   --color-on-primary: var(--ds-on-primary);
   --color-primary-container: var(--ds-primary-container);
@@ -357,7 +359,7 @@
   /* ---- Accent & status roles — light ----
    * Each role names a palette and a tone; the ratio after it is measured, not
    * searched for. */
-  --ds-primary: #c55000; /* tone 49 · white on it is 4.64:1 */
+  --ds-primary: #f56500; /* seed · white on it is 3.11:1, Lc -62.5: 16px bold labels only */
   --ds-on-primary: #ffffff;
   --ds-primary-container: #ffdbcc; /* P90 / P10 · 12.97:1 */
   --ds-on-primary-container: #450000;
@@ -439,9 +441,9 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Primary is the same tone 49 in dark, so the brand does not change colour
-   * after dark. White on it is 4.64:1; on the dark page it is 4.13:1. */
-  --ds-primary: #c55000;
+  /* Primary holds the seed in dark too, so the brand does not change colour
+   * after dark. On the dark page it is 6.16:1. */
+  --ds-primary: #f56500;
   --ds-on-primary: #ffffff;
   --ds-primary-container: #832700; /* P30 / P90 · 7.21:1 */
   --ds-on-primary-container: #ffdbcc;
@@ -550,7 +552,7 @@
 
   /* `:focus-visible` rather than `:focus`, so a mouse press does not leave a
      ring behind. The ring is `primary`: a focus ring is a UI component, held
-     to 3:1, and primary is 4.64:1 on the light page and 4.13:1 on the dark. */
+     to 3:1, and the seed is 3.11:1 on the light page and 6.16:1 on the dark. */
   :focus-visible {
     outline: 3px solid var(--ds-primary);
     outline-offset: 2px;

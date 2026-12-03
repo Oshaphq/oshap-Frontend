@@ -104,7 +104,7 @@ function BrandPreview({
       className="rounded-sm border border-outline-variant bg-surface p-l flex flex-col gap-s"
     >
       <span className="text-label-small text-on-surface-variant capitalize">{mode}</span>
-      <div className="rounded-lg bg-primary text-on-primary px-l py-md text-center text-[16px] leading-6 font-semibold font-display">
+      <div className="rounded-lg bg-primary text-on-primary px-l py-md text-center text-title-medium font-bold font-display">
         Place order
       </div>
       <div className="rounded-lg bg-primary-container text-on-primary-container px-l py-xs text-label-small">
