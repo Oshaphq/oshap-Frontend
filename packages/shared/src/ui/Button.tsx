@@ -3,15 +3,14 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 /**
  * The DS v3 button — five variants in one emphasis ladder.
  *
- * The filled variant fills with the seed #F56500 and a white label. v2 derived
- * a second, darker token to reach 4.5:1; v3 deletes it and states the cost
- * instead: white on the seed is 3.11:1, which meets AA for large text and UI
- * components but NOT for body copy.
+ * The filled variant fills with `primary` (#C55000, tone 49) and a white
+ * label, which measures 4.64:1 and passes AA at any size. The seed #F56500 is
+ * not used here: white on it is 3.11:1, and a 16px semibold label is not
+ * "large text" under WCAG, so no label size makes the seed pass.
  *
- * That makes ONE rule load-bearing, and it is enforced here rather than left to
- * call sites: a filled button's label is always 16px semibold, whatever height
- * it is rendered at. Every other variant puts its label on a surface or a
- * container tone, where 14px clears comfortably.
+ * A filled button's label is still 16px semibold at every height, enforced
+ * here rather than left to call sites. That is hierarchy, not contrast: it
+ * marks the one primary action in a view. Every other variant uses 14px.
  *
  * Radius stays 8px. M3 draws buttons as pills; a pill next to a rectangular
  * price field reads as a different generation of UI, and the apps are full of
@@ -94,9 +93,9 @@ const VARIANT: Record<ButtonVariant, string> = {
 };
 
 /**
- * A white label on the seed is only legible at large-text size, so `filled`
- * takes 16px semibold at every height. `destructive` fills with E40, which
- * clears 4.5:1 under white and needs no such pin.
+ * `filled` takes 16px semibold at every height to mark the primary action.
+ * `filled` (#C55000) and `destructive` (E40) both clear 4.5:1 under white, so
+ * neither size is there for contrast.
  *
  * Every other variant is label-large. This used to vary by size, purely to
  * give `sm` a 13px label — the one off-scale font size in the system. With

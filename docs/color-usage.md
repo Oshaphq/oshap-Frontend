@@ -30,8 +30,9 @@ const t = themeFromSourceColor(argbFromHex("#F56500"));
 t.palettes.neutral.tone(98);
 ```
 
-Then override the single role the solver would get differently — primary stays the seed.
-Ship flat custom properties either way. The same generator runs on tenant save with the
+Then override the single role the solver would get differently — primary is tone 49
+(`#C55000`), see [Primary is tone 49](#primary-is-tone-49-not-the-seed). Ship flat custom
+properties either way. The same generator runs on tenant save with the
 seed swapped, so there is no second implementation.
 
 **Step numbers mean HCT tone — for the accent palettes only.** They are not the v2
@@ -41,24 +42,33 @@ number there would be a lie.
 
 ---
 
-## The one exception: primary at 3:1
+## Primary is tone 49, not the seed
 
-`primary` is the seed in **both** modes with a white label. v2 derived a second, darker
-token (`primary-action`) to reach 4.5:1; **v3 deletes it.** There is no derived interface
-variant to keep in sync.
+`primary` is `#C55000` in **both** modes with a white label. That is tone 49 at the seed's
+hue: the lightest tone where white clears 4.5:1 (**4.64:1**). It is one role, not a second
+derived variant, so there is still nothing to keep in sync.
 
-M3 would put P40 `#A63B00` on filled buttons — 6.47:1 with white, and a visibly browner
-orange than the sign above the door.
+The seed `#F56500` cannot be the fill. White on it is **3.11:1**, and WCAG lowers the bar
+to 3:1 only for large text: 18.66px at weight 700, or 24px. The labels on `primary` are
+16px semibold buttons and 14px chips and FAB labels, so none of them qualifies, and no
+weight change makes them pass. P50 `#CD4E00` misses by rounding (4.48:1). M3's P40
+`#A63B00` passes at 6.47:1, but it reads as a browner orange than the sign above the door.
 
-The cost is real and bounded. White on `#F56500` is **3.11:1**: AA for large text and UI
-components, not for body copy. Two rules follow, and both are load-bearing:
+The seed is still the brand. It stays tone 60 in the palette, `surface-tint` and the brand
+assets. It just never sits under text.
 
-1. **Filled-button labels are 16px semibold minimum.** `Button.tsx` pins this at every
-   height rather than trusting call sites, and `buttons.test.tsx` asserts it.
-2. **The seed never carries a paragraph.** Body-size brand text on a light surface uses
+Two rules follow:
+
+1. **Filled-button labels are 16px semibold.** `Button.tsx` pins this at every height and
+   `buttons.test.tsx` asserts it. It marks the primary action. It is not there for contrast.
+2. **`primary` never carries a paragraph.** Body-size brand text on a light surface uses
    `primary-label` (P40), which clears **6.16:1**.
 
-A focus ring is a UI component, so the 3:1 exception covers it without qualification.
+A focus ring is a UI component, held to 3:1. `primary` is 4.64:1 on the light page and
+4.13:1 on the dark one.
+
+A tenant's own brand colour follows the same 4.5:1 rule. `brandPalette.ts` moves the
+seed's lightness until the label on it clears 4.5:1.
 
 ---
 
@@ -66,7 +76,7 @@ A focus ring is a UI component, so the 3:1 exception covers it without qualifica
 
 | Role | Light | Dark |
 |---|---|---|
-| `primary` / `on-primary` | `#F56500` / `#FFFFFF` — 3.11:1 ≥3 | same |
+| `primary` / `on-primary` | `#C55000` / `#FFFFFF` — 4.64:1 | same |
 | `primary-container` | P90 `#FFDBCC` / P10 — 12.97:1 | P30 `#832700` / P90 — 7.21:1 |
 | `primary-label` | P40 `#A63B00` — 6.16:1 | P80 `#FFB593` |
 | `error-container` | E90 `#FFDAD5` / E10 — 12.96:1 | E30 `#960004` / E90 — 7.07:1 |
@@ -291,7 +301,7 @@ indicator, the focus ring.
 | ✅ Do | ❌ Don't |
 |---|---|
 | Use it for the single most important action on a screen | Use it as a large background or a page fill — it is a fill for components, not areas |
-| Keep filled-button labels at **16px semibold** | Put body-size or 14px white text on it — 3.11:1 fails below large-text size |
+| Keep filled-button labels at **16px semibold** | Put the seed `#F56500` under a label — white on it is 3.11:1 at any size |
 | Let icons sit on it unadjusted — a glyph is held to 3:1 | Put a paragraph on it at any size |
 | Reach for `primary-label` (P40) for brand-coloured text on a surface | Use `primary` as text on `surface` — it fails 4.5:1 |
 
@@ -396,15 +406,14 @@ somebody puts a word next to it at the same colour it becomes one.
   the token file defines in `@layer base`.
 - **No colour-only state.** Always a label or an icon alongside.
 
-### Contrast bars, so the exception stays legible
+### Contrast bars
 
 | Bar | Applies to | Oshap |
 |---|---|---|
-| **4.5:1** | Body text | Every text/on-color pair here clears it |
-| **3:1** | Large text (≥18.66px bold / 24px regular), icons, UI boundaries | `primary` under white sits here at 3.11:1 — the one stated exception |
+| **4.5:1** | Text, including control labels | Every text/on-color pair here clears it, `primary` under white included (4.64:1) |
+| **3:1** | Large text (≥18.66px bold / 24px regular), icons, UI boundaries | Icons, focus rings and outlines |
 
-An icon is a UI component, so a glyph on the seed needs no size adjustment where a text
-label does. That asymmetry is the whole reason the 16px rule exists.
+Semibold (600) is not bold under WCAG. A 16px semibold label is held to 4.5:1, not 3:1.
 
 ---
 
@@ -426,8 +435,8 @@ A glyph takes the on-color of what it sits on, exactly like text. Icons inherit
 `currentColor`, so set the colour on the container and let the glyph take it. Never give
 a glyph its own hex.
 
-A glyph is a UI component, so its bar is 3:1 rather than 4.5:1 — which is why an icon on
-the seed fill needs no size adjustment where a text label does. **3:1 is still a bar.** A
+A glyph is a UI component, so its bar is 3:1 rather than 4.5:1. A white icon on `primary`
+is 4.64:1. **3:1 is still a bar.** A
 neutral glyph takes `on-surface-variant` (6.93:1), never `outline-variant`, which lands at
 1.40:1 and disappears.
 

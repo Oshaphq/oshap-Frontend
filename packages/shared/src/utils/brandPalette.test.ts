@@ -98,15 +98,17 @@ describe("every brand colour produces readable text", () => {
   });
 
   it.each(["light", "dark"] as const)(
-    "clears large-text contrast on the brand colour in %s mode",
+    "clears body-text contrast on the brand colour in %s mode",
     (mode) => {
+      // 4.5:1, not 3:1: the labels on the fill are 14px chips and 16px
+      // semibold buttons, and neither counts as large text under WCAG.
       const failures: string[] = [];
       for (const seed of seeds) {
         const palette = deriveBrandPalette(seed);
         if (!palette) continue;
         const roles = palette[mode];
         const ratio = contrastRatio(roles.primary, roles.onPrimary);
-        if (ratio < AA_LARGE) {
+        if (ratio < AA_BODY) {
           failures.push(`${seed} -> ${roles.primary} / ${roles.onPrimary} = ${ratio.toFixed(2)}`);
         }
       }
@@ -151,7 +153,7 @@ describe("the colours that break a fixed choice", () => {
     expect(palette).not.toBeNull();
     for (const mode of ["light", "dark"] as const) {
       const r = palette[mode];
-      expect(contrastRatio(r.primary, r.onPrimary)).toBeGreaterThanOrEqual(AA_LARGE);
+      expect(contrastRatio(r.primary, r.onPrimary)).toBeGreaterThanOrEqual(AA_BODY);
       expect(contrastRatio(r.primaryContainer, r.onPrimaryContainer)).toBeGreaterThanOrEqual(AA_BODY);
     }
   });
@@ -160,13 +162,13 @@ describe("the colours that break a fixed choice", () => {
     // White on #ffd700 is 1.40:1. Getting this wrong is not a near miss.
     const { light } = deriveBrandPalette("#ffd700")!;
     expect(contrastRatio(light.primary, "#ffffff")).toBeLessThan(AA_LARGE);
-    expect(contrastRatio(light.primary, light.onPrimary)).toBeGreaterThanOrEqual(AA_LARGE);
+    expect(contrastRatio(light.primary, light.onPrimary)).toBeGreaterThanOrEqual(AA_BODY);
   });
 
   it("puts light text on a navy rather than black", () => {
     const { light } = deriveBrandPalette("#1a237e")!;
     expect(contrastRatio(light.primary, "#000000")).toBeLessThan(AA_LARGE);
-    expect(contrastRatio(light.primary, light.onPrimary)).toBeGreaterThanOrEqual(AA_LARGE);
+    expect(contrastRatio(light.primary, light.onPrimary)).toBeGreaterThanOrEqual(AA_BODY);
   });
 });
 
