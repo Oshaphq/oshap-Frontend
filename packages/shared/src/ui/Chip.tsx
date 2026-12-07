@@ -22,8 +22,8 @@ import type { ReactNode } from "react";
  * scrolls horizontally, so height was never what made these easy to hit —
  * width and spacing were.
  *
- * The label stays 14px: it is a control label, so the seed's 3.11:1 sits in the
- * same bucket as a filled button's, not in body-copy territory.
+ * The label stays 14px. Selected, it is white on `primary` at 4.64:1, which
+ * passes AA at that size.
  */
 export interface ChipProps {
   children: ReactNode;

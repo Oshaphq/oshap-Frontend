@@ -22,15 +22,15 @@
 // ---------------------------------------------------------------------------
 
 /**
- * WCAG AA for large or bold text. This is the bar for text on the brand colour
- * itself, and it is legitimate rather than a compromise: the brand colour is
- * only ever used behind large, bold content — primary buttons, the header, and
- * uppercase badges. See `docs/branding.md`.
+ * WCAG AA for body text, the same bar as the container. Labels on the brand
+ * fill are 14px chips and FAB labels as well as 16px semibold buttons, and
+ * none of those is "large text" under WCAG (18.66px bold or 24px regular), so
+ * the 3:1 large-text bar does not apply to them.
  *
- * For reference, Oshap's own orange with white text measures 3.11:1, so the
- * default has always sat on this rule too.
+ * Oshap's own default fill is #C55000 for the same reason: white on the seed
+ * #F56500 is 3.11:1, and on #C55000 it is 4.64:1. See `docs/color-usage.md`.
  */
-const MIN_ON_PRIMARY = 3;
+const MIN_ON_PRIMARY = 4.5;
 
 /**
  * WCAG AA for body text. The container is where real reading happens — chips,
@@ -51,10 +51,8 @@ const PRIMARY_L_MAX = 0.78;
 
 export interface BrandRoles {
   /**
-   * The seed itself, and the fill every filled control uses. DS v3 deleted the
-   * derived interface variant: rather than darkening the brand until a label
-   * clears 4.5:1, the label is pinned at large-text size and the fill is left
-   * alone. See `Button.tsx`, which enforces that end of the bargain.
+   * The fill every filled control uses: the seed, with its lightness moved
+   * only as far as it takes for `onPrimary` to clear 4.5:1.
    */
   primary: string;
   onPrimary: string;
@@ -217,8 +215,9 @@ function onCandidates(base: Oklch): [string, string] {
  * The reason is arithmetic. For any colour, its contrast against white and
  * against black multiply to a constant 21, so the better of the two is always
  * at least sqrt(21) ~ 4.58:1. Measured across a 216-colour sweep of the hue
- * wheel the worst case here is 4.39:1 — the small shortfall is because these
- * candidates are brand-tinted rather than pure white and black.
+ * wheel the worst case here is 4.38:1 — the small shortfall is because these
+ * candidates are brand-tinted rather than pure white and black. `resolvePrimary`
+ * closes that gap.
  *
  * Flipping to dark text costs no brand fidelity: the brand colour itself is
  * unchanged either way, only the label on top of it differs. It buys real
@@ -240,11 +239,12 @@ function bestOn(primary: string, base: Oklch): { hex: string; ratio: number } {
  * unmistakably yellow. Only lightness moves — hue and chroma are what a
  * restaurant recognises as "our colour".
  *
- * The loop below it is a backstop that, on current thresholds, never runs. A
- * 216-colour sweep of the hue wheel bottoms out at 4.39:1 against a 3:1
- * requirement, because a colour's contrast against white and against black
- * multiply to 21 and so the better of the two cannot be low. It is kept for
- * the case where someone raises `MIN_ON_PRIMARY`, not because it fires today.
+ * The loop below it closes the last gap. A 216-colour sweep of the hue wheel
+ * bottoms out at 4.38:1 before it runs, because a colour's contrast against
+ * white and against black multiply to 21 and so the better of the two cannot
+ * be low. About 1 seed in 40 (mid-light purples, magentas, blues and teals)
+ * lands under 4.5:1, and the loop moves its lightness a step or two until it
+ * clears.
  */
 function resolvePrimary(base: Oklch): { hex: string; on: string } {
   let lightness = Math.min(PRIMARY_L_MAX, Math.max(PRIMARY_L_MIN, base.l));

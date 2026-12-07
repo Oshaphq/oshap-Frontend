@@ -69,14 +69,12 @@ describe("a disabled button does not pretend to work", () => {
 });
 
 /**
- * The v3 rule that is easiest to undo by accident.
- *
- * v3 deletes the derived interface fill: `filled` uses the seed #F56500, where
- * white measures 3.11:1 — AA for large text and UI components, NOT for body
- * copy. The whole exception rests on the label never dropping below large-text
- * size, so that is asserted at every height rather than trusted to call sites.
+ * `filled` uses `primary` (#C55000), where white measures 4.64:1, so its label
+ * passes AA at any size. The label stays 16px semibold to mark the primary
+ * action, and that is asserted at every height rather than trusted to call
+ * sites.
  */
-describe("a filled button keeps its label at large-text size", () => {
+describe("a filled button keeps its 16px semibold label", () => {
   it.each(["md", "lg"] as const)("%s pins the label to 16px", (size) => {
     const html = renderToStaticMarkup(
       <Button variant="filled" size={size}>
@@ -85,11 +83,10 @@ describe("a filled button keeps its label at large-text size", () => {
     );
     expect(html).toContain("bg-primary");
     expect(html).toContain("text-[16px]");
-    // 14px white-on-seed is the failure this rule exists to prevent.
     expect(html).not.toContain("text-label-large");
   });
 
-  it("lets the other variants drop to 14px, since none sits on the seed", () => {
+  it("lets the other variants use 14px", () => {
     const html = renderToStaticMarkup(
       <Button variant="outlined" size="md">
         Edit table
