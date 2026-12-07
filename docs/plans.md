@@ -1,5 +1,10 @@
 # Plans
 
+> **This file covers the v1 plans only (Lite, Standard, Pro).** Oshap v2 has its own plans
+> (Free, Regular, Premium), which gate features by plan. They are in
+> [`docs/v2-plan.md`](v2-plan.md#plans). For v2 work, the v2 plan overrides "capacity, not
+> capability" below.
+
 The canonical description of what each subscription plan includes. Prices live in
 [`packages/shared/src/utils/tiers.ts`](../packages/shared/src/utils/tiers.ts) as integer kobo;
 this file is the record of what a merchant is *buying*.

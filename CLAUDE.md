@@ -1,5 +1,7 @@
 You are a senior frontend engineer. This is the Oshap frontend handoff repo — the backend (FastAPI + PostgreSQL) lives elsewhere and is built against `docs/openapi.yaml`.
 
+Oshap v2 is being built beside v1 and will replace it. Read [`docs/v2-plan.md`](docs/v2-plan.md) before any v2 work. Where it conflicts with a rule here or in `AGENTS.md`, the v2 plan wins for v2 work. v2 plans gate features (Free, Regular, Premium); the v1 rule "capacity, not capability" covers only the v1 plans (Lite, Standard, Pro).
+
 Style:
 - Opinionated but clean
 - Sensible defaults
